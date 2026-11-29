@@ -1,0 +1,39 @@
+# 时空跃动 · 排位结算权威服务器 —— Cloudflare Worker 配置
+# github.com/Lty5418 版权所有
+#
+# 用 Git 集成部署时的关键点：
+#   1. name / main / compatibility_date 三项必须保留。
+#   2. 密钥（service_role / SETTLE_SECRET 等）不要写在这里，
+#      部署后在 Cloudflare 后台 Worker → Settings → Variables 里添加。
+#   3. KV 命名空间见下方说明（不要在未创建前取消注释）。
+
+name = "sjyw-rank-settle"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# ===== 自定义域名 =====
+# 你的域名 ltyfw.cc.cd 需要先在 Cloudflare 接入（Add a site），
+# 接入后这里的路由才会生效。若暂时没接入，可先注释掉本段，
+# 部署完成后在 Worker → Settings → Domains & Routes 里手动添加。
+[[routes]]
+pattern = "ltyfw.cc.cd/*"
+zone_name = "cc.cd"
+
+# ===== KV 命名空间（存对局临时状态）=====
+# 部署步骤：
+#   1) 先在 Cloudflare 后台 Workers & Pages → KV → Create a namespace，
+#      名字随意（例如 SETTLE_KV），创建后复制它的 ID。
+#   2) 把下面两行的占位文字替换成真实 ID，再取消注释。
+#   3) 或者：部署成功后到 Worker → Settings → Bindings → Add binding → KV，
+#      变量名填 SETTLE_KV，绑定刚才建的命名空间（效果相同）。
+# 注意：占位符 ID 直接部署会失败，所以默认注释。
+# [[kv_namespaces]]
+# binding = "SETTLE_KV"
+# id = "请替换为你的KV命名空间ID"
+# preview_id = "请替换为你的预览KV命名空间ID"
+
+# ===== 环境变量（在后台 Variables 添加，切勿写进本文件）=====
+#   SUPABASE_URL              = https://cfwkkexvbxpbtxnrgzqg.supabase.co
+#   SUPABASE_ANON_KEY         = 项目 anon public key
+#   SUPABASE_SERVICE_ROLE_KEY = 项目 service_role key（仅 Worker 持有，绝不外泄）
+#   SETTLE_SECRET             = 自定义随机字符串，用于给身份 token 签名
