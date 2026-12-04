@@ -12,12 +12,15 @@ main = "worker.js"
 compatibility_date = "2025-01-01"
 
 # ===== 自定义域名 =====
-# 你的域名 ltyfw.cc.cd 需要先在 Cloudflare 接入（Add a site），
-# 接入后这里的路由才会生效。若暂时没接入，可先注释掉本段，
-# 部署完成后在 Worker → Settings → Domains & Routes 里手动添加。
-[[routes]]
-pattern = "ltyfw.cc.cd/*"
-zone_name = "cc.cd"
+# 你的域名 ltyfw.cc.cd 需要先在 Cloudflare 接入（Add a site）后，
+# 这里的路由才会生效。域名还没接入时，[...] 会让 wrangler deploy 报
+# "Could not find zone for cc.cd" 导致部署失败，所以先注释掉。
+# 等域名接入 Cloudflare 后，二选一：
+#   A) 取消下面三行的注释，推一次代码自动部署；
+#   B) 在 Worker → Settings → Domains & Routes → Add → Custom Domain 里手动填 ltyfw.cc.cd。
+# [[routes]]
+# pattern = "ltyfw.cc.cd/*"
+# zone_name = "cc.cd"
 
 # ===== KV 命名空间（存对局临时状态）=====
 # 部署步骤：
